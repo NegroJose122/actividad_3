@@ -1,0 +1,79 @@
+using System;
+
+class Program
+{
+static void Main()
+{
+int[,] escuela = new int[2, 3];
+int alumnos;
+
+for (int piso = 0; piso < 2; piso = piso + 1)
+{
+for (int lab = 0; lab < 3; lab = lab + 1)
+{
+Console.WriteLine("Ingrese alumnos del Piso " + piso + " Laboratorio " + lab);
+
+while (int.TryParse(Console.ReadLine(), out alumnos) == false)
+{
+Console.WriteLine("Ingrese un número:");
+}
+
+escuela[piso, lab] = alumnos;
+}
+}
+
+int pisoBuscar;
+int labBuscar;
+
+Console.WriteLine("Ingrese el piso que quiere consultar:");
+while (int.TryParse(Console.ReadLine(), out pisoBuscar) == false)
+{
+Console.WriteLine("Ingrese un número:");
+}
+
+Console.WriteLine("Ingrese el laboratorio que quiere consultar:");
+while (int.TryParse(Console.ReadLine(), out labBuscar) == false)
+{
+Console.WriteLine("Ingrese un número:");
+}
+
+if (pisoBuscar >= 0)
+{
+if (pisoBuscar < 2)
+{
+if (labBuscar >= 0)
+{
+if (labBuscar < 3)
+{
+Console.WriteLine("Alumnos: " + escuela[pisoBuscar, labBuscar]);
+}
+else
+{
+Console.WriteLine("Ese laboratorio no existe");
+}
+}
+else
+{
+Console.WriteLine("Ese laboratorio no existe");
+}
+}
+else
+{
+Console.WriteLine("Ese piso no existe");
+}
+}
+else
+{
+Console.WriteLine("Ese piso no existe");
+}
+
+int total = 0;
+
+for (int lab = 0; lab < 3; lab = lab + 1)
+{
+total = total + escuela[0, lab];
+}
+
+Console.WriteLine("Total de alumnos del piso 0: " + total);
+}
+}
